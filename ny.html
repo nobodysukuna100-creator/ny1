@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Akshara ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff5f6d, #ffc371);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  width: 90%;
+  max-width: 360px;
+}
+
+h1 {
+  color: #ff4f7a;
+}
+
+.hint {
+  color: #555;
+  font-size: 17px;
+}
+
+/* WhatsApp style message */
+.chat {
+  display: none;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.bubble {
+  background: #dcf8c6;
+  padding: 12px 15px;
+  border-radius: 15px;
+  font-size: 16px;
+  line-height: 1.6;
+  position: relative;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -8px;
+  width: 0;
+  height: 0;
+  border-top: 10px solid #dcf8c6;
+  border-left: 10px solid transparent;
+}
+
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  to {
+    box-shadow:
+      -60px 0 #ff4f7a,
+      60px 0 #ffd700,
+      0 -60px #00eaff,
+      0 60px #fff,
+      -45px -45px #ff8fab,
+      45px 45px #ffb703;
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Hold for 3 seconds ❤️</h1>
+  <div class="hint">For Akshara ✨</div>
+
+  <div class="chat" id="chat">
+    <div class="bubble" id="text"></div>
+  </div>
+</div>
+
+<!-- Background Song -->
+<audio id="song">
+  <!-- IMPORTANT:
+       Replace this with your OWN uploaded mp3
+       (Netlify / GitHub / Google Drive direct link)
+  -->
+  <source src="https://files.catbox.moe/7n6m6y.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let timer;
+const card = document.getElementById("card");
+const chat = document.getElementById("chat");
+const textBox = document.getElementById("text");
+const song = document.getElementById("song");
+
+const message = 
+`Happy New Year Akshara 🎆❤️
+
+I think they call this love…
+because every time I see you,
+my heart feels at home 🥰
+
+Thank you for being my happiness,
+my calm, and my favorite person 💕
+
+I promise to choose you,
+this year and every year ❤️
+
+— Yours, Hari`;
+
+card.addEventListener("mousedown", startHold);
+card.addEventListener("touchstart", startHold);
+
+card.addEventListener("mouseup", cancelHold);
+card.addEventListener("mouseleave", cancelHold);
+card.addEventListener("touchend", cancelHold);
+
+function startHold() {
+  timer = setTimeout(reveal, 3000);
+}
+
+function cancelHold() {
+  clearTimeout(timer);
+}
+
+function reveal() {
+  card.querySelector("h1").style.display = "none";
+  card.querySelector(".hint").style.display = "none";
+  chat.style.display = "block";
+
+  song.volume = 0.7;
+  song.play();
+
+  typeMessage();
+  for (let i = 0; i < 30; i++) createHeart();
+  for (let i = 0; i < 6; i++) createFirework();
+}
+
+function typeMessage() {
+  let i = 0;
+  textBox.innerHTML = "";
+  const interval = setInterval(() => {
+    textBox.innerHTML += message[i] === "\n" ? "<br>" : message[i];
+    i++;
+    if (i >= message.length) clearInterval(interval);
+  }, 45);
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.bottom = "0px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+
+function createFirework() {
+  const fw = document.createElement("div");
+  fw.className = "firework";
+  fw.style.left = Math.random() * 100 + "vw";
+  fw.style.top = Math.random() * 50 + "vh";
+  document.body.appendChild(fw);
+  setTimeout(() => fw.remove(), 1000);
+}
+</script>
+
+</body>
+</html>
